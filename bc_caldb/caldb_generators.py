@@ -39,6 +39,7 @@ class TeldefVersions(StrEnum):
     DEFAULT = ""
     V20260614 = "20260614"
     V20261001 = "20261001"
+    V20261127 = "20261127"
 
 
 class BadpixVersions(StrEnum):
@@ -247,6 +248,26 @@ class GenerateTeldef(GenerateCalDB):
                     dtype=np.float32,
                 ),
             },
+            TeldefVersions.V20261127: {
+                "x": np.array(
+                    [
+                        32.5862712540387e-6,
+                        11.034632532354536e-6,
+                        -225.75717785942453e-6,
+                        182.0139215179491e-6,
+                    ],
+                    dtype=np.float32,
+                ),
+                "y": np.array(
+                    [
+                        197.14052074870847e-6,
+                        -166.8985718489456e-6,
+                        85.21270188229036e-6,
+                        -115.40735014693433e-6,
+                    ],
+                    dtype=np.float32,
+                ),
+            },
         }
 
         return det_offsets_dict
@@ -307,6 +328,9 @@ class GenerateTeldef(GenerateCalDB):
     def _teldef_date_times(self) -> tuple[str, str]:
         if self._caldb_version == TeldefVersions.V20261001:
             return "2026-10-01", "07:14:00"
+
+        if self._caldb_version == TeldefVersions.V20261127:
+            return "2026-11-26", "12:44:03"
 
         # 20260614 uses the same datetimes as default
         return "2026-02-11", "00:00:00"
